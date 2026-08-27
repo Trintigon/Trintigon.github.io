@@ -1,558 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Elijah Lange-MacKinnon | CAP Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --dark:       #1A1B28;
-      --gold:       #F5A623;
-      --gold-dim:   #D9911A;
-      --gold-light: #FFF8EC;
-      --white:      #FFFFFF;
-      --bg:         #F2F2F7;
-      --text:       #1A1B28;
-      --muted:      #6B7280;
-      --border:     #E4E4EB;
-      --sidebar:    258px;
-    }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg); color: var(--text);
-      display: flex; min-height: 100vh;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eli</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* ── SIDEBAR ── */
-    .sidebar {
-      width: var(--sidebar); background: var(--dark);
-      position: fixed; top: 0; left: 0; height: 100vh;
-      display: flex; flex-direction: column;
-      padding: 1.75rem 1.4rem 1.4rem; z-index: 200;
-    }
-    .brand { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 2.25rem; }
-    .brand-avatar {
-      width: 38px; height: 38px; border-radius: 10px;
-      background: linear-gradient(135deg, var(--gold), #e08a00);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'DM Serif Display', serif;
-      font-size: 0.95rem; color: var(--dark); font-weight: 700; flex-shrink: 0;
-    }
-    .brand-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 0.88rem; color: var(--white); display: block; line-height: 1.3;
-    }
-    .brand-sub {
-      font-size: 0.6rem; text-transform: uppercase;
-      letter-spacing: 0.12em; color: rgba(255,255,255,0.32);
-    }
-    .nav-section { margin-bottom: 1.5rem; }
-    .nav-label {
-      font-size: 0.6rem; text-transform: uppercase;
-      letter-spacing: 0.14em; color: rgba(255,255,255,0.28);
-      padding-left: 0.75rem; margin-bottom: 0.45rem; display: block;
-    }
-    .nav-item {
-      display: flex; align-items: center; gap: 0.6rem;
-      width: 100%; padding: 0.5rem 0.75rem; border-radius: 8px;
-      font-size: 0.84rem; font-weight: 400; color: rgba(255,255,255,0.56);
-      background: none; border: none; cursor: pointer;
-      text-align: left; transition: all 0.13s; margin-bottom: 0.1rem;
-    }
-    .nav-item:hover  { background: rgba(245,166,35,0.1);  color: var(--gold); }
-    .nav-item.active { background: rgba(245,166,35,0.18); color: var(--gold); font-weight: 600; }
-    .nav-icon { font-size: 0.9rem; flex-shrink: 0; }
-    .sidebar-footer {
-      margin-top: auto; text-align: center;
-      font-size: 0.65rem; color: rgba(255,255,255,0.18);
-      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1rem;
-    }
+  :root {
+    --ink:    #0C0E13;
+    --haze:   #161A22;
+    --silver: #A8B6C6;
+    --gold:   #F5A623;
+    --paper:  #EDEFF2;
+  }
 
-    /* ── MAIN ── */
-    .main { margin-left: var(--sidebar); flex: 1; padding: 2.25rem 2.5rem; }
-    #app { animation: fadeUp 0.22s ease both; }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+  html, body { height: 100%; }
 
-    /* ── HERO ── */
-    .hero {
-      background: linear-gradient(130deg, var(--dark) 0%, #2A2B55 100%);
-      border-radius: 18px; padding: 2.4rem 2.5rem;
-      margin-bottom: 2rem; position: relative; overflow: hidden;
-    }
-    .hero::after {
-      content: ''; position: absolute; right: -40px; top: -40px;
-      width: 220px; height: 220px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(245,166,35,0.18) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .hero-eyebrow {
-      font-size: 0.68rem; text-transform: uppercase;
-      letter-spacing: 0.15em; color: var(--gold); margin-bottom: 0.5rem; font-weight: 600;
-    }
-    .hero-name {
-      font-family: 'DM Serif Display', serif;
-      font-size: 2.2rem; color: var(--white); line-height: 1.15; margin-bottom: 0.5rem;
-    }
-    .hero-name span { color: var(--gold); }
-    .hero-desc { font-size: 0.88rem; color: rgba(255,255,255,0.5); max-width: 420px; line-height: 1.6; }
-    .hero-chips { display: flex; gap: 0.6rem; margin-top: 1.25rem; flex-wrap: wrap; }
-    .hero-chip {
-      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14);
-      color: rgba(255,255,255,0.6); font-size: 0.75rem; padding: 0.3rem 0.8rem; border-radius: 99px;
-    }
-    .hero-chip.gold { background: rgba(245,166,35,0.15); border-color: rgba(245,166,35,0.35); color: var(--gold); }
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Space Grotesk', system-ui, sans-serif;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
 
-    /* ── SECTION HEADING ── */
-    .section-heading { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.1rem; }
-    .section-heading h2 { font-size: 1rem; font-weight: 600; color: var(--text); white-space: nowrap; }
-    .section-line { flex: 1; height: 1px; background: var(--border); }
+  /* ── MASTHEAD ── */
+  header {
+    padding: 3.5rem 2rem 2.5rem;
+    text-align: center;
+    flex-shrink: 0;
+  }
 
-    /* ── HOME CARDS ── */
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; }
-    .assignment-card-home {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.35rem 1.25rem 1.2rem;
-      cursor: pointer; position: relative; overflow: hidden;
-      transition: box-shadow 0.22s, transform 0.22s;
-      display: flex; flex-direction: column;
-      animation: fadeUp 0.3s ease both;
-    }
-    .assignment-card-home::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0;
-      height: 4px; background: var(--c-accent);
-      transition: height 0.2s ease;
-    }
-    .assignment-card-home:hover { box-shadow: 0 10px 32px rgba(0,0,0,0.12); transform: translateY(-4px); }
-    .assignment-card-home:hover::before { height: 6px; }
+  .name {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(2.9rem, 9vw, 5.25rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    opacity: 0;
+    animation: rise 0.9s cubic-bezier(.2,.7,.3,1) 0.1s forwards;
+  }
 
-    .cc-icon-wrap {
-      width: 42px; height: 42px; border-radius: 10px;
-      background: var(--c-bg); display: flex; align-items: center;
-      justify-content: center; font-size: 1.25rem; margin-bottom: 0.9rem; flex-shrink: 0;
-      transition: transform 0.2s ease;
-    }
-    .assignment-card-home:hover .cc-icon-wrap { transform: scale(1.08); }
+  .rule {
+    width: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--silver), transparent);
+    margin: 1.5rem auto 0;
+    opacity: 0.45;
+    animation: widen 1.1s cubic-bezier(.2,.7,.3,1) 0.5s forwards;
+  }
 
-    .cc-name  { font-weight: 700; font-size: 0.95rem; color: var(--text); margin-bottom: 0.2rem; line-height: 1.3; }
-    .cc-meta  { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.7rem; }
-    .cc-status { margin-top: auto; font-size: 0.75rem; font-weight: 500; color: var(--c-accent); padding-top: 0.6rem; }
-    .cc-status.muted { color: var(--muted); }
+  .kicker {
+    margin-top: 1.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--silver);
+    opacity: 0;
+    animation: rise 0.9s cubic-bezier(.2,.7,.3,1) 0.65s forwards;
+  }
 
-    /* ── COMPETENCY CHIP (home card) ── */
-    .cc-competency {
-      display: inline-flex; align-items: center; gap: 0.3rem;
-      font-size: 0.67rem; font-weight: 600; text-transform: uppercase;
-      letter-spacing: 0.08em; padding: 0.22rem 0.6rem;
-      border-radius: 99px; border: 1px solid; width: fit-content;
-      margin-bottom: 0.1rem;
-    }
-    .cc-competency::before { content: '●'; font-size: 0.45rem; }
+  /* ── THE TWO DOORS ── */
+  .doors {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgba(168,182,198,0.16);
+    min-height: 340px;
+  }
 
-    /* ── COMPETENCY CHIP (detail header) ── */
-    .competency-chip-lg {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      font-size: 0.72rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.1em; padding: 0.38rem 0.9rem;
-      border-radius: 99px; border: 1.5px solid; flex-shrink: 0;
-      animation: chipGlow 3s ease-in-out infinite;
-    }
-    .competency-chip-lg::before { content: '◆'; font-size: 0.5rem; }
+  .door {
+    position: relative;
+    background: var(--haze);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem 2rem 3rem;
+    text-decoration: none;
+    color: inherit;
+    overflow: hidden;
+    isolation: isolate;
+    opacity: 0;
+    animation: rise 1s cubic-bezier(.2,.7,.3,1) 0.8s forwards;
+    transition: background 0.5s ease;
+  }
 
-    @keyframes chipGlow {
-      0%, 100% { opacity: 1;    box-shadow: 0 0 0 0    transparent; }
-      50%       { opacity: 0.85; box-shadow: 0 0 8px 2px var(--chip-glow); }
-    }
+  .door:nth-child(2) { animation-delay: 0.92s; }
 
-    /* ── DETAIL HEADER ── */
-    .detail-header {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.5rem 1.75rem; margin-bottom: 1.5rem;
-      display: flex; align-items: center; gap: 1.25rem;
-      border-top: 4px solid var(--c-accent);
-      animation: fadeUp 0.2s ease both;
-    }
-    .back-btn {
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 8px; padding: 0.45rem 0.9rem;
-      font-family: 'Inter', sans-serif; font-size: 0.82rem;
-      color: var(--muted); cursor: pointer; flex-shrink: 0;
-      transition: all 0.13s; font-weight: 500;
-    }
-    .back-btn:hover { background: var(--border); color: var(--text); }
-    .detail-header-inner { display: flex; align-items: center; gap: 0.85rem; flex: 1; }
-    .detail-header-icon {
-      width: 46px; height: 46px; border-radius: 12px;
-      background: var(--c-bg); display: flex; align-items: center;
-      justify-content: center; font-size: 1.4rem; flex-shrink: 0;
-    }
-    .detail-header-name { font-family: 'DM Serif Display', serif; font-size: 1.4rem; color: var(--text); }
-    .detail-header-sub  { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  /* the wash of colour that floods in on hover */
+  .door::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(120% 90% at 50% 115%, var(--accent) 0%, transparent 68%);
+    opacity: 0.13;
+    transform: translateY(28%);
+    transition: transform 0.65s cubic-bezier(.2,.7,.3,1), opacity 0.65s ease;
+  }
 
-    /* ── LINK BLOCKS ── */
-    .link-list { display: flex; flex-direction: column; gap: 0; }
-    .link-block {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; margin-bottom: 0.85rem; overflow: hidden;
-      animation: fadeUp 0.25s ease both;
-      transition: box-shadow 0.18s;
-    }
-    .link-block:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+  .door:hover::before,
+  .door:focus-visible::before { transform: translateY(0); opacity: 0.3; }
 
-    .link-row {
-      display: flex; align-items: center; gap: 1.1rem;
-      padding: 1.1rem 1.4rem;
-      transition: background 0.15s;
-    }
-    .link-row:hover { background: #FAFAFA; }
+  .door-index {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.28em;
+    color: var(--silver);
+    opacity: 0.5;
+  }
 
-    .link-row-icon {
-      width: 36px; height: 36px; border-radius: 9px;
-      background: var(--c-bg); color: var(--c-accent);
-      font-size: 1rem; display: flex; align-items: center;
-      justify-content: center; flex-shrink: 0;
-    }
-    .link-row-info { flex: 1; min-width: 0; }
-    .link-row-label  { font-weight: 600; font-size: 0.93rem; color: var(--text); }
-    .link-row-status { font-size: 0.75rem; margin-top: 0.18rem; }
-    .status-linked   { color: #16A34A; font-weight: 500; }
-    .status-linked::before { content: '✓  '; }
-    .status-missing  { color: var(--muted); }
-    .link-row-actions { display: flex; align-items: center; gap: 0.5rem; flex-shrink: 0; }
+  .door-title {
+    font-family: 'Instrument Serif', serif;
+    font-size: clamp(1.75rem, 4.5vw, 2.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    transition: color 0.4s ease;
+  }
 
-    /* ── EMBEDDED RUBRIC ── */
-    .doc-embed { border-top: 1px solid var(--border); background: var(--bg); display: none; }
-    .doc-embed iframe { width: 100%; height: 520px; display: block; border: none; }
+  .door:hover .door-title,
+  .door:focus-visible .door-title { color: var(--accent); }
 
-    /* ── YOUTUBE EMBED ── */
-    .youtube-embed { border-top: 1px solid var(--border); position: relative; aspect-ratio: 16 / 9; }
-    .youtube-embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; display: block; }
+  .door-note {
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+    line-height: 1.55;
+    color: var(--silver);
+    max-width: 24ch;
+  }
 
-    /* ── BUTTONS ── */
-    .btn {
-      display: inline-flex; align-items: center; gap: 0.4rem;
-      padding: 0.5rem 1rem; border-radius: 9px;
-      font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500;
-      cursor: pointer; border: none; text-decoration: none;
-      white-space: nowrap; transition: all 0.14s;
-    }
-    .btn-primary { background: var(--gold); color: var(--dark); }
-    .btn-primary:hover { background: var(--gold-dim); box-shadow: 0 2px 10px rgba(245,166,35,0.4); }
-    .btn-ghost   { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
-    .btn-ghost:hover { background: var(--border); color: var(--text); }
-    .btn-disabled {
-      display: inline-flex; align-items: center;
-      padding: 0.5rem 1rem; border-radius: 9px;
-      font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500;
-      background: var(--bg); color: #C0C0CC; border: 1px solid var(--border);
-      white-space: nowrap; cursor: not-allowed;
-    }
+  .door-go {
+    margin-top: 1.75rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
 
-    /* ── MOBILE ── */
-    @media (max-width: 700px) {
-      :root { --sidebar: 0px; }
-      .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; flex-wrap: wrap; padding: 0.75rem 1rem; gap: 0.3rem; }
-      .brand, .nav-section, .sidebar-footer { display: none; }
-      .main { margin-left: 0; padding: 1rem; }
-      .hero { padding: 1.5rem; }
-      .hero-name { font-size: 1.6rem; }
-      .detail-header { flex-wrap: wrap; gap: 0.75rem; }
-      .link-row { flex-wrap: wrap; }
+  .door-go .arrow {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(.2,.7,.3,1);
+  }
+
+  .door:hover .arrow,
+  .door:focus-visible .arrow { transform: translateX(7px); }
+
+  .door:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+
+  footer {
+    padding: 1.6rem 2rem 2rem;
+    text-align: center;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--silver);
+    opacity: 0.35;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes widen {
+    to { width: min(340px, 60vw); }
+  }
+
+  @media (max-width: 720px) {
+    header { padding: 2.75rem 1.25rem 2rem; }
+    .doors { grid-template-columns: 1fr; }
+    .door {
+      min-height: 230px;
+      padding: 2rem 1.5rem 2.25rem;
     }
-  </style>
+    .door-index { top: 1.5rem; left: 1.5rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+    .name, .kicker, .door { opacity: 1; }
+    .rule { width: min(340px, 60vw); }
+  }
+</style>
 </head>
 <body>
 
-<nav class="sidebar">
-  <div class="brand">
-    <div class="brand-avatar">EL</div>
-    <div>
-      <span class="brand-name">Elijah Lange-MacKinnon</span>
-      <span class="brand-sub">CAP Portfolio</span>
-    </div>
-  </div>
-  <div class="nav-section">
-    <span class="nav-label">Navigation</span>
-    <button class="nav-item active" id="nav-home" onclick="goHome()">
-      <span class="nav-icon">🏠</span> My Assignments
-    </button>
-  </div>
-  <div class="sidebar-footer">2025–2026 Academic Year</div>
-</nav>
+  <header>
+    <!-- ✏️ EDIT: put your full name here -->
+    <h1 class="name">Eli</h1>
+    <div class="rule"></div>
+    <p class="kicker">Two portfolios</p>
+  </header>
 
-<main class="main">
-  <div id="app"></div>
-</main>
+  <main class="doors">
 
+    <!-- ✏️ EDIT: change href if your repo name changes -->
+    <a class="door" href="/Photography/" style="--accent: #7FD8E8;">
+      <span class="door-index">01</span>
+      <h2 class="door-title">Photography</h2>
+      <p class="door-note">Street, night, and long-exposure work shot around DC.</p>
+      <span class="door-go">View photos <span class="arrow">→</span></span>
+    </a>
 
-<script>
-/* =====================================================================
+    <a class="door" href="/cap/" style="--accent: #F5A623;">
+      <span class="door-index">02</span>
+      <h2 class="door-title">CAP Portfolio</h2>
+      <p class="door-note">Coursework, assignments, and academic artifacts.</p>
+      <span class="door-go">View portfolio <span class="arrow">→</span></span>
+    </a>
 
-   ✏️  YOUR LINKS — EDIT THIS SECTION
-   ─────────────────────────────────────────────────────────────────────
-   Paste your URLs inside the quotes "".
-   Leave as "" if you don't have a link yet.
+  </main>
 
-   FIELDS:
-     coversheet  →  Link to your Google Doc cover sheet
-     rubric      →  Link to rubric (embeds inline with toggle)
-     artifact    →  Artifact link (YouTube URLs auto-embed as video)
+  <footer>2025–2026</footer>
 
-   C-SPAN ONLY:
-     project     →  Link to Project (only appears on the C-SPAN page)
-
-   Save the file and refresh your browser to see changes.
-
-===================================================================== */
-
-const ASSIGNMENTS = [
-
-  {
-    id:        "debate",
-    name:      "Debates",
-    icon:      "👔",
-    color:     "#7C3AED",
-    colorBg:   "#F5F0FF",
-    competency: { label: "Critical Thinking",      color: "#7C3AED", bg: "#F5F0FF" },
-    coversheet: "https://docs.google.com/document/d/1TiVKgLyd_QJ-EKOipUYgUDIrrjYlYSolB9ezrYYWWlg/edit?usp=drivesdk",
-    rubric:     "https://drive.google.com/file/d/1UU-VIji6GeNv5bXtm3vWLnUxZSM5NqEs/view?usp=drivesdk",
-    artifact:   "https://drive.google.com/file/d/1itrpVpv9156t6EAprfidzeMlZcxhMwlA/view?usp=drivesdk",
-  },
-
-  {
-    id:        "cspan",
-    name:      "C-SPAN",
-    icon:      "📺",
-    color:     "#1D4ED8",
-    colorBg:   "#EFF4FF",
-    competency: { label: "Media & Communications", color: "#0284C7", bg: "#F0F9FF" },
-    coversheet: "https://docs.google.com/document/d/13N_GT71PJH7E4l-E64kWXP_4PSJ_49NOTmgQTNeaRMg/edit?usp=drivesdk",
-    rubric:     "https://drive.google.com/file/d/1VbSNoFQxWlKhPOM9yeWjrQMBPQEKLVuX/view?usp=drivesdk",
-    artifact:   "https://youtu.be/37WBf9vvkzs?is=ZDy8sFjQJfEQJB8B",
-    project:    "https://youtu.be/37WBf9vvkzs?is=ZDy8sFjQJfEQJB8B",
-  },
-
-  {
-    id:        "court",
-    name:      "Congress",
-    icon:      "⚖️",
-    color:     "#C2410C",
-    colorBg:   "#FFF4EE",
-    competency: { label: "Social Awareness",        color: "#16A34A", bg: "#F0FDF4" },
-    coversheet: "https://drive.google.com/file/d/1Ux-Gh_PPXS_EDdluApDgrNobWPJoBN9o/view?usp=drivesdk",
-    rubric:     "https://drive.google.com/file/d/19EI-dlDOTflsa3DO75TttPli6zXhf3Uo/view?usp=drivesdk",
-    artifact:   "https://docs.google.com/document/d/1d7XyY7mUEvHe7xQ8WBemCKqBUDqu2kyR9z3knWuLMB4/view?usp=drivesdk",
-  },
-
-  {
-    id:        "potus",
-    name:      "POTUS",
-    icon:      "🏛️",
-    color:     "#0F766E",
-    colorBg:   "#EDFAF8",
-    competency: { label: "Critical Thinking",       color: "#7C3AED", bg: "#F5F0FF" },
-    coversheet: "https://drive.google.com/file/d/1gS-Dg9ZCgxubMre-y_5_wmRd28jUuQSJ/view?usp=drivesdk",
-    rubric:     "https://drive.google.com/file/d/1_FDX743ypfUrHJXheg1IZh9oYvvYyG_m/view?usp=drivesdk",
-    artifact:   "https://docs.google.com/document/d/10BpkGvlQjkZJSdqIa8J9ubeLzbS8HcHrNyU-GomXgqU/view?usp=drivesdk",
-  }
-
-];
-
-/* =====================================================================
-   🚫  DO NOT EDIT BELOW THIS LINE
-===================================================================== */
-
-function toPreviewUrl(url) {
-  if (!url) return '';
-  if (url.includes('docs.google.com/document')) {
-    const id = url.match(/\/document\/d\/([^\/\?]+)/)?.[1];
-    return id ? `https://docs.google.com/document/d/${id}/preview` : url;
-  }
-  if (url.includes('drive.google.com/file/d/')) {
-    const id = url.match(/\/file\/d\/([^\/\?]+)/)?.[1];
-    return id ? `https://drive.google.com/file/d/${id}/preview` : url;
-  }
-  if (url.includes('docs.google.com/presentation')) {
-    const id = url.match(/\/presentation\/d\/([^\/\?]+)/)?.[1];
-    return id ? `https://docs.google.com/presentation/d/${id}/preview` : url;
-  }
-  return url;
-}
-
-function toYouTubeEmbed(url) {
-  if (!url) return null;
-  const short = url.match(/youtu\.be\/([a-zA-Z0-9_-]+)/);
-  if (short) return `https://www.youtube.com/embed/${short[1]}`;
-  const long  = url.match(/[?&]v=([a-zA-Z0-9_-]+)/);
-  if (long)  return `https://www.youtube.com/embed/${long[1]}`;
-  return null;
-}
-
-function isYouTube(url) {
-  return !!url && (url.includes('youtube.com') || url.includes('youtu.be'));
-}
-
-function toggleEmbed(id, btn) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const showing = el.style.display === 'block';
-  el.style.display = showing ? 'none' : 'block';
-  btn.textContent  = showing ? 'Expand Rubric ▾' : 'Collapse ▴';
-}
-
-function render(html) {
-  const app = document.getElementById('app');
-  app.innerHTML = html;
-  app.style.animation = 'none';
-  requestAnimationFrame(() => { app.style.animation = 'fadeUp 0.22s ease both'; });
-}
-
-function statusBadge(url) {
-  return url
-    ? `<span class="status-linked">Linked</span>`
-    : `<span class="status-missing">No link added yet</span>`;
-}
-
-function linkBlock(icon, label, url, type, blockId, index) {
-  let embedHtml = '';
-  let toggleBtn = '';
-  let openBtn   = url
-    ? `<a class="btn btn-primary" href="${url}" target="_blank">Open ↗</a>`
-    : `<span class="btn-disabled">No Link Yet</span>`;
-
-  if (type === 'rubric' && url) {
-    const preview = toPreviewUrl(url);
-    toggleBtn = `<button class="btn btn-ghost" onclick="toggleEmbed('${blockId}', this)">Expand Rubric ▾</button>`;
-    embedHtml = `<div class="doc-embed" id="${blockId}"><iframe src="${preview}" allowfullscreen></iframe></div>`;
-  }
-
-  if (type === 'youtube') {
-    const embedUrl = url ? toYouTubeEmbed(url) : null;
-    openBtn   = url
-      ? `<a class="btn btn-primary" href="${url}" target="_blank">Open in YouTube ↗</a>`
-      : `<span class="btn-disabled">No Link Yet</span>`;
-    embedHtml = embedUrl
-      ? `<div class="youtube-embed"><iframe src="${embedUrl}" allowfullscreen></iframe></div>`
-      : '';
-  }
-
-  const delay = `animation-delay: ${index * 0.07}s`;
-
-  return `
-    <div class="link-block" style="${delay}">
-      <div class="link-row">
-        <div class="link-row-icon">${icon}</div>
-        <div class="link-row-info">
-          <div class="link-row-label">${label}</div>
-          <div class="link-row-status">${statusBadge(url)}</div>
-        </div>
-        <div class="link-row-actions">
-          ${toggleBtn}
-          ${openBtn}
-        </div>
-      </div>
-      ${embedHtml}
-    </div>`;
-}
-
-/* ── HOME ── */
-function goHome() {
-  document.getElementById('nav-home').classList.add('active');
-  render(`
-    <div class="hero">
-      <div class="hero-eyebrow">CAP Portfolio</div>
-      <div class="hero-name">Elijah <span>Lange-MacKinnon</span></div>
-      <div class="hero-desc">A record of assignments and portfolio-worthy work for the 2025–2026 academic year.</div>
-      <div class="hero-chips">
-        <span class="hero-chip gold">🎓 2025–2026</span>
-        <span class="hero-chip">${ASSIGNMENTS.length} Assignments</span>
-      </div>
-    </div>
-
-    <div class="section-heading">
-      <h2>My Assignments</h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="cards-grid">
-      ${ASSIGNMENTS.map((a, i) => {
-        const fields = [a.coversheet, a.rubric, a.artifact, a.project].filter(f => f !== undefined);
-        const filled = fields.filter(Boolean).length;
-        const total  = fields.length;
-        const c      = a.competency;
-        const chipBorder = c.color + '55';
-        return `
-          <div class="assignment-card-home"
-               style="--c-accent:${a.color}; --c-bg:${a.colorBg}; animation-delay:${i * 0.08}s"
-               onclick="goDetail('${a.id}')">
-            <div class="cc-icon-wrap">${a.icon}</div>
-            <div class="cc-name">${a.name}</div>
-            <div class="cc-meta">${filled} of ${total} links added</div>
-            <span class="cc-competency"
-                  style="color:${c.color}; background:${c.bg}; border-color:${chipBorder}">
-              ${c.label}
-            </span>
-            <div class="cc-status ${filled > 0 ? '' : 'muted'}">
-              ${filled > 0 ? 'View links →' : 'No links yet'}
-            </div>
-          </div>`;
-      }).join('')}
-    </div>
-  `);
-}
-
-/* ── DETAIL ── */
-function goDetail(id) {
-  const a = ASSIGNMENTS.find(x => x.id === id);
-  if (!a) return;
-  const c = a.competency;
-  const chipBorder = c.color + '55';
-  const chipGlow   = c.color + '44';
-
-  const blocks = [
-    linkBlock('📄', 'Link to Coversheet', a.coversheet, 'link',   `${id}-cs`,       0),
-    linkBlock('📋', 'Link to Rubric',     a.rubric,     'rubric', `${id}-rubric`,    1),
-  ];
-
-  if (a.id === 'cspan') {
-    blocks.push(linkBlock('▶️', 'Artifact (Video)', a.artifact, 'youtube', `${id}-artifact`, 2));
-    blocks.push(linkBlock('🗂️', 'Artifact',         a.project,  'link',    `${id}-project`,  3));
-  } else {
-    blocks.push(linkBlock('🗂️', 'Artifact', a.artifact, 'link', `${id}-artifact`, 2));
-  }
-
-  render(`
-    <div class="detail-header" style="--c-accent:${a.color}; --c-bg:${a.colorBg}">
-      <button class="back-btn" onclick="goHome()">← All Assignments</button>
-      <div class="detail-header-inner">
-        <div class="detail-header-icon">${a.icon}</div>
-        <div>
-          <div class="detail-header-name">${a.name}</div>
-          <div class="detail-header-sub">Assignment links</div>
-        </div>
-      </div>
-      <span class="competency-chip-lg"
-            style="color:${c.color}; background:${c.bg}; border-color:${chipBorder}; --chip-glow:${chipGlow}">
-        ${c.label}
-      </span>
-    </div>
-
-    <div class="section-heading">
-      <h2>Links</h2>
-      <div class="section-line"></div>
-    </div>
-
-    <div class="link-list" style="--c-accent:${a.color}; --c-bg:${a.colorBg}">
-      ${blocks.join('')}
-    </div>
-  `);
-}
-
-goHome();
-</script>
 </body>
 </html>
