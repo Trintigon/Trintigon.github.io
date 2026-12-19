@@ -8,6 +8,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+  /* Leaving a door for the portfolio behind it is one move, not a white
+     flash. Browsers without cross-document view transitions just navigate
+     as before. */
+  @view-transition { navigation: auto; }
+
   *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
@@ -158,6 +163,9 @@
   .door:focus-visible .arrow { transform: translateX(7px); }
 
   .door:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+
+  .door:nth-child(1) { view-transition-name: door-photography; }
+  .door:nth-child(2) { view-transition-name: door-cap; }
 
   footer {
     padding: 1.6rem 2rem 2rem;
