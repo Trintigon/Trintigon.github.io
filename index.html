@@ -4,10 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Eli</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* Same two faces and the same three colours as the portfolios behind
+     these doors — one front door, not a third brand. */
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:300 700;font-stretch:62% 125%;
+    font-display:swap;src:url('assets/fonts/archivo-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+  @font-face{font-family:'Archivo';font-style:normal;font-weight:300 700;font-stretch:62% 125%;
+    font-display:swap;src:url('assets/fonts/archivo-latin-ext.woff2') format('woff2');
+    unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;
+    src:url('assets/fonts/plex-mono-400-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+
   /* Leaving a door for the portfolio behind it is one move, not a white
      flash. Browsers without cross-document view transitions just navigate
      as before. */
@@ -16,11 +26,11 @@
   *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --ink:    #0C0E13;
-    --haze:   #161A22;
-    --silver: #A8B6C6;
-    --gold:   #F5A623;
-    --paper:  #EDEFF2;
+    --ink:    #0C1119;   /* dominant — night            */
+    --haze:   #141A24;   /* the door panels, one step up */
+    --silver: #A3ABB8;   /* supporting, stepped back     */
+    --gold:   #FF6A1F;   /* accent — signal, used on the go-line only */
+    --paper:  #E7EBF0;   /* supporting — paper          */
   }
 
   html, body { height: 100%; }
@@ -28,7 +38,8 @@
   body {
     background: var(--ink);
     color: var(--paper);
-    font-family: 'Space Grotesk', system-ui, sans-serif;
+    font-family: 'Archivo', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-weight: 380;
     min-height: 100dvh;
     display: flex;
     flex-direction: column;
@@ -43,11 +54,11 @@
   }
 
   .name {
-    font-family: 'Instrument Serif', serif;
     font-size: clamp(2.9rem, 9vw, 5.25rem);
-    font-weight: 400;
+    font-weight: 600;
+    font-stretch: 96%;
     line-height: 0.95;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.035em;
     opacity: 0;
     animation: rise 0.9s cubic-bezier(.2,.7,.3,1) 0.1s forwards;
   }
@@ -62,6 +73,7 @@
   }
 
   .kicker {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     margin-top: 1.4rem;
     font-size: 0.7rem;
     letter-spacing: 0.32em;
@@ -115,6 +127,7 @@
   .door:focus-visible::before { transform: translateY(0); opacity: 0.3; }
 
   .door-index {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     position: absolute;
     top: 2rem;
     left: 2rem;
@@ -125,10 +138,10 @@
   }
 
   .door-title {
-    font-family: 'Instrument Serif', serif;
     font-size: clamp(1.75rem, 4.5vw, 2.9rem);
+    font-weight: 550;
     line-height: 1.05;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.025em;
     transition: color 0.4s ease;
   }
 
@@ -144,6 +157,7 @@
   }
 
   .door-go {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     margin-top: 1.75rem;
     display: inline-flex;
     align-items: center;
@@ -168,6 +182,7 @@
   .door:nth-child(2) { view-transition-name: door-cap; }
 
   footer {
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
     padding: 1.6rem 2rem 2rem;
     text-align: center;
     font-size: 0.65rem;
@@ -215,14 +230,14 @@
   <main class="doors">
 
     <!-- ✏️ EDIT: change href if your repo name changes -->
-    <a class="door" href="/Photography/" style="--accent: #7FD8E8;">
+    <a class="door" href="/Photography/" style="--accent: var(--gold);">
       <span class="door-index">01</span>
       <h2 class="door-title">Photography</h2>
       <p class="door-note">Street, night, and long-exposure work shot around DC.</p>
       <span class="door-go">View photos <span class="arrow">→</span></span>
     </a>
 
-    <a class="door" href="/cap/" style="--accent: #F5A623;">
+    <a class="door" href="/cap/" style="--accent: var(--gold);">
       <span class="door-index">02</span>
       <h2 class="door-title">CAP Portfolio</h2>
       <p class="door-note">Coursework, assignments, and academic artifacts.</p>
