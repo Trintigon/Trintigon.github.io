@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0C1119">
 <title>Eli</title>
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -21,11 +22,14 @@
   /* Leaving a door for the portfolio behind it is one move, not a white
      flash. Browsers without cross-document view transitions just navigate
      as before. */
-  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+  }
 
   *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
+    color-scheme: dark;
     --ink:    #0C1119;   /* dominant — night            */
     --haze:   #141A24;   /* the door panels, one step up */
     --silver: #A3ABB8;   /* supporting, stepped back     */
@@ -64,7 +68,8 @@
   }
 
   .rule {
-    width: 0;
+    width: min(340px, 60vw);
+    transform: scaleX(0);
     height: 1px;
     background: linear-gradient(90deg, transparent, var(--silver), transparent);
     margin: 1.5rem auto 0;
@@ -106,7 +111,8 @@
     isolation: isolate;
     opacity: 0;
     animation: rise 1s cubic-bezier(.2,.7,.3,1) 0.8s forwards;
-    transition: background 0.5s ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(255,106,31,0.18);
   }
 
   .door:nth-child(2) { animation-delay: 0.92s; }
@@ -134,7 +140,7 @@
     font-size: 0.65rem;
     letter-spacing: 0.28em;
     color: var(--silver);
-    opacity: 0.5;
+    opacity: 0.8;
   }
 
   .door-title {
@@ -189,7 +195,7 @@
     letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--silver);
-    opacity: 0.35;
+    opacity: 0.75;
   }
 
   @keyframes rise {
@@ -198,7 +204,7 @@
   }
 
   @keyframes widen {
-    to { width: min(340px, 60vw); }
+    to { transform: scaleX(1); }
   }
 
   @media (max-width: 720px) {
@@ -214,7 +220,7 @@
   @media (prefers-reduced-motion: reduce) {
     *, *::before { animation: none !important; transition: none !important; }
     .name, .kicker, .door { opacity: 1; }
-    .rule { width: min(340px, 60vw); }
+    .rule { transform: none; }
   }
 </style>
 </head>
@@ -234,14 +240,14 @@
       <span class="door-index">01</span>
       <h2 class="door-title">Photography</h2>
       <p class="door-note">Street, night, and long-exposure work shot around DC.</p>
-      <span class="door-go">View photos <span class="arrow">→</span></span>
+      <span class="door-go">View photos <span class="arrow" aria-hidden="true">→</span></span>
     </a>
 
     <a class="door" href="/cap/" style="--accent: var(--gold);">
       <span class="door-index">02</span>
       <h2 class="door-title">CAP Portfolio</h2>
       <p class="door-note">Coursework, assignments, and academic artifacts.</p>
-      <span class="door-go">View portfolio <span class="arrow">→</span></span>
+      <span class="door-go">View portfolio <span class="arrow" aria-hidden="true">→</span></span>
     </a>
 
   </main>
