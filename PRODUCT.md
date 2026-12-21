@@ -26,7 +26,7 @@ It's one person's hub that holds two very different bodies of work side by side:
 - Hosted on GitHub Pages as static HTML/CSS. There's no build step and the fonts are self-hosted in `assets/fonts/`.
 - The two portfolios are separate sites served under the same domain:
   - `/Photography/`: photography portfolio
-  - `/cap/`: CAP Portfolio, Eli's portfolio for a school program
+  - `/cap/`: CAP Portfolio, Eli's portfolio for the Communication Arts Program (CAP)
 - Graders will probably open it on a school laptop or Chromebook. Friends will probably open it on a phone.
 
 ## Capabilities and Constraints
@@ -35,7 +35,7 @@ It's one person's hub that holds two very different bodies of work side by side:
 - **Fixed:** the photography is DC-based, and the page says so.
 - **Open:** how Eli's name appears. The page currently shows "Eli", and the markup has a note about using the full name. Undecided.
 - **Open:** whether the front door has to share fonts and colours with the two portfolios. The current code does, but it hasn't been confirmed as a requirement.
-- **Open:** what "CAP" stands for. It's a school program. The page doesn't spell it out yet.
+- **Fixed:** "CAP" stands for the Communication Arts Program, Eli's school program.
 
 ## Brand Commitments
 
