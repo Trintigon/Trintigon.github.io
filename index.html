@@ -4,11 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0C1119">
-<title>Eli</title>
+<title>Eli: CAP Portfolio and Photography</title>
+<meta name="description" content="Eli's CAP Portfolio for the Communication Arts Program, and street, night, and long-exposure photography shot around DC.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Eli: CAP Portfolio and Photography">
+<meta property="og:description" content="Communication Arts Program coursework, and photography shot around DC.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230C1119'/%3E%3Cpath d='M10 8h12v3H13.5v3.5H21v3h-7.5V21H22v3H10z' fill='%23E7EBF0'/%3E%3Crect x='10' y='26' width='12' height='2' fill='%23FF6A1F'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  /* Same two faces and the same three colours as the portfolios behind
-     these doors — one front door, not a third brand. */
+  /* Same two faces and the same night palette as the portfolios behind
+     these doors: one front door, not a third brand. */
   @font-face{font-family:'Archivo';font-style:normal;font-weight:300 700;font-stretch:62% 125%;
     font-display:swap;src:url('assets/fonts/archivo-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
@@ -18,26 +23,24 @@
   @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;
     src:url('assets/fonts/plex-mono-400-latin.woff2') format('woff2');
     unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
-
-  /* Leaving a door for the portfolio behind it is one move, not a white
-     flash. Browsers without cross-document view transitions just navigate
-     as before. */
-  @media (prefers-reduced-motion: no-preference) {
-    @view-transition { navigation: auto; }
-  }
+  @font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;
+    src:url('assets/fonts/plex-mono-500-latin.woff2') format('woff2');
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
   *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
     color-scheme: dark;
-    --ink:    #0C1119;   /* dominant — night            */
-    --haze:   #141A24;   /* the door panels, one step up */
-    --silver: #A3ABB8;   /* supporting, stepped back     */
-    --gold:   #FF6A1F;   /* accent — signal, used on the go-line only */
-    --paper:  #E7EBF0;   /* supporting — paper          */
+    --ink:    #0C1119;   /* dominant: night                        */
+    --haze:   #141A24;   /* the door panels, one step up           */
+    --line:   #262E3B;   /* hairlines between and around the doors */
+    --silver: #A3ABB8;   /* supporting text, stepped back          */
+    --paper:  #E7EBF0;   /* primary text                           */
+    --signal: #FF6A1F;   /* accent: the go-lines, focus and selection */
+    --ease:   cubic-bezier(.2,.7,.3,1);
   }
 
-  html, body { height: 100%; }
+  ::selection { background: var(--signal); color: var(--ink); }
 
   body {
     background: var(--ink);
@@ -50,209 +53,202 @@
     overflow-x: hidden;
   }
 
-  /* ── MASTHEAD ── */
-  header {
-    padding: 3.5rem 2rem 2.5rem;
-    text-align: center;
-    flex-shrink: 0;
+  .wrap {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 2rem;
   }
 
+  /* ── MASTHEAD ── */
+  /* header + doors sit as one block, centred in the space above the footer */
+  header { margin-top: auto; padding-block: clamp(3rem, 9vh, 5.5rem) clamp(2rem, 5vh, 3rem); }
+
   .name {
-    font-size: clamp(2.9rem, 9vw, 5.25rem);
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
     font-weight: 600;
     font-stretch: 96%;
     line-height: 0.95;
     letter-spacing: -0.035em;
-    opacity: 0;
-    animation: rise 0.9s cubic-bezier(.2,.7,.3,1) 0.1s forwards;
   }
 
-  .rule {
-    width: min(340px, 60vw);
-    transform: scaleX(0);
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--silver), transparent);
-    margin: 1.5rem auto 0;
-    opacity: 0.45;
-    animation: widen 1.1s cubic-bezier(.2,.7,.3,1) 0.5s forwards;
-  }
-
-  .kicker {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    margin-top: 1.4rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.32em;
-    text-transform: uppercase;
+  .intro {
+    margin-top: 1rem;
+    font-size: clamp(1rem, 1.6vw, 1.125rem);
+    line-height: 1.5;
     color: var(--silver);
-    opacity: 0;
-    animation: rise 0.9s cubic-bezier(.2,.7,.3,1) 0.65s forwards;
+    max-width: 40ch;
+    text-wrap: balance;
   }
 
-  /* ── THE TWO DOORS ── */
+  /* ── THE TWO DOORS ──
+     The CAP door comes first and is wider: graders are the main visitors.
+     Photography can carry a photograph (see .door--photo). */
   .doors {
-    flex: 1;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: rgba(168,182,198,0.16);
-    min-height: 340px;
+    grid-template-columns: 7fr 5fr;
+    border: 1px solid var(--line);
   }
 
   .door {
     position: relative;
-    background: var(--haze);
+    background-color: var(--haze);
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 2.5rem 2rem 3rem;
+    min-height: clamp(15rem, 30vh, 19rem);
+    padding: 2.25rem 2.25rem 2rem;
     text-decoration: none;
     color: inherit;
     overflow: hidden;
     isolation: isolate;
-    opacity: 0;
-    animation: rise 1s cubic-bezier(.2,.7,.3,1) 0.8s forwards;
     touch-action: manipulation;
-    -webkit-tap-highlight-color: rgba(255,106,31,0.18);
+    -webkit-tap-highlight-color: transparent;
   }
 
-  .door:nth-child(2) { animation-delay: 0.92s; }
+  .door + .door { border-left: 1px solid var(--line); }
 
-  /* the wash of colour that floods in on hover */
+  .door--cap   { view-transition-name: door-cap; }
+  .door--photo { view-transition-name: door-photography; }
+
+  /* Optional photograph behind the photography door. Set it on the door as
+     --photo: linear-gradient(to top, rgba(12,17,25,.92) 30%, rgba(12,17,25,.55)), url(...)
+     so the veil keeps the text readable. */
+  .door--photo {
+    background-image: var(--photo, none);
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* the wash of signal that rises from the bottom on hover/focus */
   .door::before {
     content: '';
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: radial-gradient(120% 90% at 50% 115%, var(--accent) 0%, transparent 68%);
-    opacity: 0.13;
-    transform: translateY(28%);
-    transition: transform 0.65s cubic-bezier(.2,.7,.3,1), opacity 0.65s ease;
+    background: linear-gradient(to top, var(--signal), transparent 55%);
+    opacity: 0;
+    transition: opacity 0.5s var(--ease);
   }
 
   .door:hover::before,
-  .door:focus-visible::before { transform: translateY(0); opacity: 0.3; }
-
-  .door-index {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    position: absolute;
-    top: 2rem;
-    left: 2rem;
-    font-size: 0.65rem;
-    letter-spacing: 0.28em;
-    color: var(--silver);
-    opacity: 0.8;
-  }
+  .door:focus-visible::before { opacity: 0.09; }
 
   .door-title {
-    font-size: clamp(1.75rem, 4.5vw, 2.9rem);
+    font-size: clamp(1.75rem, 3.6vw, 2.6rem);
     font-weight: 550;
     line-height: 1.05;
     letter-spacing: -0.025em;
-    transition: color 0.4s ease;
+    text-wrap: balance;
   }
-
-  .door:hover .door-title,
-  .door:focus-visible .door-title { color: var(--accent); }
 
   .door-note {
     margin-top: 0.75rem;
-    font-size: 0.85rem;
+    font-size: 1rem;
     line-height: 1.55;
     color: var(--silver);
-    max-width: 24ch;
+    max-width: 34ch;
+    text-wrap: pretty;
   }
 
   .door-go {
-    font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    margin-top: 1.75rem;
+    margin-top: auto;
+    padding-top: 2rem;
     display: inline-flex;
     align-items: center;
     gap: 0.6rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.2em;
+    font-family: 'IBM Plex Mono', ui-monospace, monospace;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--signal);
   }
 
-  .door-go .arrow {
-    display: inline-block;
-    transition: transform 0.4s cubic-bezier(.2,.7,.3,1);
+  .door-go span {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.4em;
+    text-decoration-color: rgba(255,106,31,.45);
+    transition: text-decoration-color 0.3s ease;
   }
 
-  .door:hover .arrow,
-  .door:focus-visible .arrow { transform: translateX(7px); }
+  .door-go svg {
+    width: 1.1em;
+    height: 1.1em;
+    flex: none;
+    transition: transform 0.4s var(--ease);
+  }
 
-  .door:focus-visible { outline: 2px solid var(--accent); outline-offset: -4px; }
+  .door:hover .door-go span,
+  .door:focus-visible .door-go span { text-decoration-color: var(--signal); }
 
-  .door:nth-child(1) { view-transition-name: door-photography; }
-  .door:nth-child(2) { view-transition-name: door-cap; }
+  .door:hover .door-go svg,
+  .door:focus-visible .door-go svg { transform: translateX(6px); }
+
+  .door:focus-visible { outline: 2px solid var(--signal); outline-offset: -2px; }
 
   footer {
+    margin-top: auto;
+    padding-block: 2.5rem 2rem;
     font-family: 'IBM Plex Mono', ui-monospace, monospace;
-    padding: 1.6rem 2rem 2rem;
-    text-align: center;
-    font-size: 0.65rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.06em;
     color: var(--silver);
-    opacity: 0.75;
   }
 
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes widen {
-    to { transform: scaleX(1); }
-  }
-
+  /* ── SMALL SCREENS ── */
   @media (max-width: 720px) {
-    header { padding: 2.75rem 1.25rem 2rem; }
+    .wrap { padding-inline: 1.25rem; }
     .doors { grid-template-columns: 1fr; }
-    .door {
-      min-height: 230px;
-      padding: 2rem 1.5rem 2.25rem;
-    }
-    .door-index { top: 1.5rem; left: 1.5rem; }
+    .door + .door { border-left: 0; border-top: 1px solid var(--line); }
+    .door { min-height: 0; padding: 1.75rem 1.5rem 1.5rem; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before { animation: none !important; transition: none !important; }
-    .name, .kicker, .door { opacity: 1; }
-    .rule { transform: none; }
+  /* ── MOTION: one quiet arrival, only when motion is welcome ── */
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+
+    .name, .intro, .door {
+      animation: rise 0.9s var(--ease) both;
+    }
+    .intro       { animation-delay: 0.12s; }
+    .door--cap   { animation-delay: 0.24s; }
+    .door--photo { animation-delay: 0.34s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(14px); }
+    }
   }
 </style>
 </head>
 <body>
 
-  <header>
-    <!-- ✏️ EDIT: put your full name here -->
+  <header class="wrap">
     <h1 class="name">Eli</h1>
-    <div class="rule"></div>
-    <p class="kicker">Two portfolios</p>
+    <p class="intro">Communication Arts Program coursework, and photography shot around DC.</p>
   </header>
 
-  <main class="doors">
+  <main class="wrap">
+    <nav class="doors" aria-label="Portfolios">
 
-    <!-- ✏️ EDIT: change href if your repo name changes -->
-    <a class="door" href="/Photography/" style="--accent: var(--gold);">
-      <span class="door-index">01</span>
-      <h2 class="door-title">Photography</h2>
-      <p class="door-note">Street, night, and long-exposure work shot around DC.</p>
-      <span class="door-go">View photos <span class="arrow" aria-hidden="true">→</span></span>
-    </a>
+      <a class="door door--cap" href="/cap/" aria-labelledby="cap-title" aria-describedby="cap-note">
+        <h2 class="door-title" id="cap-title">CAP Portfolio</h2>
+        <p class="door-note" id="cap-note">Coursework, assignments, and academic artifacts from the Communication Arts&nbsp;Program.</p>
+        <span class="door-go" aria-hidden="true"><span>View CAP portfolio</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
 
-    <a class="door" href="/cap/" style="--accent: var(--gold);">
-      <span class="door-index">02</span>
-      <h2 class="door-title">CAP Portfolio</h2>
-      <p class="door-note">Coursework, assignments, and academic artifacts.</p>
-      <span class="door-go">View portfolio <span class="arrow" aria-hidden="true">→</span></span>
-    </a>
+      <a class="door door--photo" href="/Photography/" aria-labelledby="photo-title" aria-describedby="photo-note">
+        <h2 class="door-title" id="photo-title">Photography</h2>
+        <p class="door-note" id="photo-note">Street, night, and long-exposure work shot around DC.</p>
+        <span class="door-go" aria-hidden="true"><span>View photography</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h13M11 5l5 5-5 5"/></svg></span>
+      </a>
 
+    </nav>
   </main>
 
-  <footer>2025–2026</footer>
+  <footer class="wrap">© 2025–2026 Eli</footer>
 
 </body>
 </html>
